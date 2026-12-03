@@ -498,6 +498,15 @@ struct SettingsView: View {
                     LabeledContent("App", value: "MileLog")
                     LabeledContent("Version", value: AppVersion.display)
                     LabeledContent("Sync", value: String(localized: "Private cloud backup", bundle: .app))
+                    ShareLink(
+                        item: AppLinks.appStore,
+                        message: Text(String(localized: "MileLog records my business trips by itself and prepares the potni nalog for my accountant.", bundle: .app))
+                    ) {
+                        Label("Recommend MileLog", systemImage: "square.and.arrow.up")
+                    }
+                    Link(destination: AppLinks.writeReview) {
+                        Label("Rate MileLog on the App Store", systemImage: "star")
+                    }
                 } header: {
                     SectionHeaderLabel(title: "About", systemImage: "info.circle")
                 } footer: {

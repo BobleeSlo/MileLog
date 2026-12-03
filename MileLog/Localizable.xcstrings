@@ -4771,6 +4771,36 @@
           }
         }
       }
+    },
+    "Recommend MileLog" : {
+      "localizations" : {
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priporoči MileLog"
+          }
+        }
+      }
+    },
+    "Rate MileLog on the App Store" : {
+      "localizations" : {
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oceni MileLog v App Store"
+          }
+        }
+      }
+    },
+    "MileLog records my business trips by itself and prepares the potni nalog for my accountant." : {
+      "localizations" : {
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MileLog sam beleži moje službene vožnje in pripravi potni nalog za računovodjo."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
