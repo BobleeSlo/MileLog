@@ -521,3 +521,21 @@ final class MileLogTests: XCTestCase {
         XCTAssertFalse(store.plan.isPaid)
     }
 }
+
+// MARK: - ReviewPrompt
+
+final class ReviewPromptTests: XCTestCase {
+    func testAsksFromSecondReportOncePerVersion() {
+        let name = "ReviewPromptTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defer { defaults.removePersistentDomain(forName: name) }
+
+        var prompt = ReviewPrompt(defaults: defaults, appVersion: "1.2")
+        XCTAssertFalse(prompt.recordReportAndShouldAsk(), "first report: too early")
+        XCTAssertTrue(prompt.recordReportAndShouldAsk(), "second report: ask")
+        XCTAssertFalse(prompt.recordReportAndShouldAsk(), "already asked for 1.2")
+
+        var next = ReviewPrompt(defaults: defaults, appVersion: "1.3")
+        XCTAssertTrue(next.recordReportAndShouldAsk(), "new version: ask again")
+    }
+}

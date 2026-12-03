@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 /// Pre-PDF review screen: shows every trip eligible for a report, lets the
 /// user check / uncheck individual rows (or use quick filters), and then
@@ -37,6 +38,11 @@ struct ReportSelectionView: View {
     @EnvironmentObject var usage: Usage
     @State private var showingPaywall = false
     @State private var confirmingGenerateAnyway = false
+    @Environment(\.requestReview) private var requestReview
+    /// Set after a successful report when it is time to ask for a rating.
+    /// The prompt waits until the user leaves this screen, so it never
+    /// covers the Share PDF button they came here for.
+    @State private var askForReviewOnExit = false
 
     /// The report's month, from its trips.
     private var reportMonth: Date? { candidateTrips.map(\.startedAt).min() }
@@ -53,7 +59,11 @@ struct ReportSelectionView: View {
             await Task.yield()   // let the spinner actually render first
             result = generate(selectedTrips)
             generationFailed = (result == nil)
-            if result != nil { usage.record(.reportGenerations) }
+            if result != nil {
+                usage.record(.reportGenerations)
+                var prompt = ReviewPrompt(appVersion: AppVersion.short)
+                if prompt.recordReportAndShouldAsk() { askForReviewOnExit = true }
+            }
             isGenerating = false
         }
     }
@@ -169,6 +179,12 @@ struct ReportSelectionView: View {
         }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear {
+            if askForReviewOnExit {
+                askForReviewOnExit = false
+                requestReview()
+            }
+        }
         .sheet(isPresented: $showingPaywall) { PaywallView() }
         .confirmationDialog("Some trips still need checking", isPresented: $confirmingGenerateAnyway, titleVisibility: .visible) {
             Button("Generate anyway") { generateNow() }
